@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sunny Joshi, BAMS | Integrative Ayurveda & Botanical Medicine</title>
+  <meta name="description" content="Clinical Ayurvedic Consultations, Personalized Dosha Protocols, and Authentic Herbal Medicine by Dr. Sunny Joshi, BAMS." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ayur: {
+              50: '#f4f8f4',
+              100: '#e5f0e6',
+              200: '#cbe1ce',
+              300: '#a3caa8',
+              400: '#74ab7d',
+              500: '#508e5a',
+              600: '#3c7245',
+              700: '#315a38',
+              800: '#2a4830',
+              900: '#1a3321',
+              950: '#0c1d12',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            earth: {
+              900: '#1c1917',
+              800: '#292524',
+              700: '#44403c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .glass-nav {
+      background: rgba(12, 29, 18, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-box {
+      background: rgba(26, 51, 33, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(163, 202, 168, 0.15);
+    }
+    .glass-box:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-[#0c1d12] text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Ambient Botanical Glow Orbs -->
+  <div class="fixed top-[-15%] left-[-10%] w-[600px] h-[600px] bg-emerald-600/10 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[700px] h-[700px] bg-amber-500/10 rounded-full blur-[180px] pointer-events-none -z-10"></div>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 lg:px-12 glass-nav border-b border-emerald-900/40">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand & Doctor Title -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-emerald-400 flex items-center justify-center text-slate-950 font-serif font-bold text-xl shadow-lg shadow-emerald-500/20">
+          🌿
+        </div>
+        <div>
+          <div class="font-serif font-bold text-lg text-white group-hover:text-amber-300 transition-colors">
+            Dr. Sunny Joshi <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-semibold ml-1">BAMS</span>
+          </div>
+          <p class="text-[11px] text-emerald-300/80 font-medium tracking-wide uppercase">
+            Ayurvedic Physician & Botanical Specialist
+          </p>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
+        <a href="#services" class="hover:text-amber-300 transition-colors">Consultations</a>
+        <a href="#quiz" class="hover:text-amber-300 transition-colors">Dosha Quiz</a>
+        <a href="#herbs" class="hover:text-amber-300 transition-colors">Herbal Encyclopedia</a>
+        <a href="#blog" class="hover:text-amber-300 transition-colors">Articles & Guides</a>
+        <a href="#gallery" class="hover:text-amber-300 transition-colors">Botanical Photos</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#quiz" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all">
+          Quick Dosha Test
+        </a>
+        <a href="#consultation-booking" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs tracking-wide uppercase transition-all shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5">
+          Book Consult
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-4 pt-4 border-t border-emerald-800/40 flex flex-col gap-3 font-medium text-sm">
+      <a href="#about" class="py-1.5 hover:text-amber-300">About Dr. Joshi</a>
+      <a href="#services" class="py-1.5 hover:text-amber-300">Consultation Packages</a>
+      <a href="#quiz" class="py-1.5 hover:text-amber-300">Free Dosha Assessment</a>
+      <a href="#herbs" class="py-1.5 hover:text-amber-300">Herbal Encyclopedia</a>
+      <a href="#blog" class="py-1.5 hover:text-amber-300">Clinical Blog</a>
+      <a href="#gallery" class="py-1.5 hover:text-amber-300">Canon Botanical Gallery</a>
+      <a href="#consultation-booking" class="mt-2 py-2.5 text-center rounded-xl bg-amber-500 text-slate-950 font-bold uppercase text-xs">Book Online Consultation</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24 space-y-36">
+
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Credential Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Classical Ayurveda · Modern Clinical Evidence · Telemedicine
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-serif font-bold text-white leading-[1.15]">
+          Ancient Wisdom for <br />
+          <span class="gold-gradient">Modern Longevity</span> & Gut Health.
+        </h1>
+
+        <p class="text-slate-300 text-lg leading-relaxed font-normal">
+          I am <strong class="text-white">Dr. Sunny Joshi, BAMS</strong>. I help individuals overcome chronic gut disorders, metabolic slowdown, and hormonal imbalances through root-cause Ayurvedic therapeutics, evidence-based nutrition, and botanical pharmacology.
+        </p>
+
+        <!-- CTA Action Bar -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#consultation-booking" class="px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm tracking-wide uppercase transition-all shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Schedule Consultation
+          </a>
+          <a href="#quiz" class="px-6 py-4 rounded-xl glass-box text-emerald-200 hover:text-white font-semibold text-sm transition-all flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            Take Free Dosha Quiz
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-900/40">
+          <div>
+            <div class="text-2xl font-serif font-bold text-white">BAMS</div>
+            <div class="text-xs text-slate-400 mt-0.5">Ayurvedic Medicine & Surgery</div>
+          </div>
+          <div>
+            <div class="text-2xl font-serif font-bold text-amber-400">100%</div>
+            <div class="text-xs text-slate-400 mt-0.5">Root-Cause Focused</div>
+          </div>
+          <div>
+            <div class="text-2xl font-serif font-bold text-emerald-400">Global</div>
+            <div class="text-xs text-slate-400 mt-0.5">Online Tele-Consultations</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-box rounded-3xl p-8 border border-emerald-500/20 relative overflow-hidden space-y-6 shadow-2xl">
+          <div class="absolute -top-16 -right-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl"></div>
+          
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase text-amber-400 tracking-wider font-semibold">Ayurvedic Clinical Philosophy</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-medium">Holistic Healing</span>
+          </div>
+
+          <blockquote class="font-serif italic text-lg text-slate-200 leading-snug">
+            "When diet is wrong, medicine is of no use. When diet is correct, medicine is of no need."
+          </blockquote>
+          <p class="text-xs text-emerald-400 font-mono">— Charaka Samhita</p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center gap-3 text-sm text-slate-300 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-900/50">
+              <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-xs">01</span>
+              <span>Agni (Digestive Fire) Restoration</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-300 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-900/50">
+              <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-xs">02</span>
+              <span>Prakriti & Tridosha Harmony</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-300 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-900/50">
+              <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs">03</span>
+              <span>Pure Dravyaguna (Herbal Pharmacology)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dosha Assessment Quiz (Lead Magnet) -->
+    <section id="quiz" class="glass-box rounded-3xl p-8 sm:p-12 border border-emerald-500/20 relative">
+      <div class="max-w-3xl mx-auto space-y-8">
+        
+        <div class="text-center space-y-2">
+          <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Interactive Health Tool</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Discover Your Primary Dosha (Prakriti)</h2>
+          <p class="text-slate-400 text-sm max-w-xl mx-auto">
+            Answer 3 quick physiological questions to reveal whether your current imbalance is driven by <strong class="text-emerald-300">Vata</strong> (Air), <strong class="text-amber-300">Pitta</strong> (Fire), or <strong class="text-cyan-300">Kapha</strong> (Earth).
+          </p>
+        </div>
+
+        <form id="dosha-quiz-form" class="space-y-6">
+          
+          <!-- Q1: Digestion -->
+          <div class="space-y-3">
+            <label class="font-medium text-sm text-slate-200 block">1. How would you describe your digestion and appetite?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q1" value="vata" required class="text-amber-500 focus:ring-amber-400" />
+                <span>Irregular, prone to gas, bloating & constipation</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q1" value="pitta" class="text-amber-500 focus:ring-amber-400" />
+                <span>Intense, sharp hunger; prone to acidity & heartburn</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q1" value="kapha" class="text-amber-500 focus:ring-amber-400" />
+                <span>Slow, heavy digestion; comfortable skipping meals</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q2: Energy & Sleep -->
+          <div class="space-y-3">
+            <label class="font-medium text-sm text-slate-200 block">2. How is your energy and sleep pattern?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q2" value="vata" required class="text-amber-500 focus:ring-amber-400" />
+                <span>Light sleep, restless mind, energy comes in bursts</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q2" value="pitta" class="text-amber-500 focus:ring-amber-400" />
+                <span>Moderate sleep, wakes feeling hot, driven & focused</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q2" value="kapha" class="text-amber-500 focus:ring-amber-400" />
+                <span>Deep, heavy sleep; struggles waking up; steady stamina</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q3: Temperature Preference -->
+          <div class="space-y-3">
+            <label class="font-medium text-sm text-slate-200 block">3. How does your body react to climate & temperature?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q3" value="vata" required class="text-amber-500 focus:ring-amber-400" />
+                <span>Cold hands/feet; loves warmth, hates dry cold wind</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q3" value="pitta" class="text-amber-500 focus:ring-amber-400" />
+                <span>Easily overheated, sweats easily, prefers cool rooms</span>
+              </label>
+              <label class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 cursor-pointer flex items-center gap-3 text-xs hover:border-amber-400/50 transition-all">
+                <input type="radio" name="q3" value="kapha" class="text-amber-500 focus:ring-amber-400" />
+                <span>Dislikes damp, cold weather; tolerates sun well</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button type="submit" class="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20">
+              Calculate My Dominant Dosha
+            </button>
+          </div>
+        </form>
+
+        <!-- Quiz Result Box -->
+        <div id="quiz-result" class="hidden p-6 rounded-2xl bg-emerald-950/80 border border-amber-400/40 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl" id="result-icon">🌿</span>
+            <div>
+              <h3 class="text-xl font-serif font-bold text-amber-300" id="result-title">Your Result</h3>
+              <p class="text-xs text-slate-300" id="result-desc"></p>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-emerald-900/50 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400 font-medium">Ready for a comprehensive clinical protocol tailored to your dosha?</span>
+            <a href="#consultation-booking" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs uppercase">Book 1-on-1 Consult</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Clinical Services & Consultation Packages (Income Stream #1) -->
+    <section id="services" class="space-y-10">
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Clinical Services</span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Personalized Consultation Packages</h2>
+        <p class="text-slate-400 text-sm">
+          Comprehensive telemedicine appointments worldwide. Complete root-cause assessment, herbal formulations, and personalized diet charts.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Package 1: Basic Prakriti -->
+        <div class="glass-box rounded-3xl p-8 border border-emerald-500/20 flex flex-col justify-between space-y-6 hover:scale-[1.02] transition-all">
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider">Prakriti Assessment</div>
+            <h3 class="text-2xl font-serif font-bold text-white">Dosha & Constitutional Analysis</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-amber-400 font-serif">₹1,499</span>
+              <span class="text-xs text-slate-400">/ $29 USD (30 Mins)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ideal for beginners seeking to understand their biological blueprint, optimal daily routines, and foods to favor or avoid.
+            </p>
+            <ul class="text-xs space-y-2.5 text-slate-300 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> 1-on-1 Video Consultation (30 mins)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Prakriti & Vikriti Identification</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Basic Dinacharya (Daily Routine) Chart</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Personalized Food List PDF</li>
+            </ul>
+          </div>
+          <a href="#consultation-booking" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-300 hover:text-white border border-emerald-500/30 font-bold text-xs uppercase tracking-wider text-center transition-all">
+            Select Package
+          </a>
+        </div>
+
+        <!-- Package 2: Comprehensive Gut & Metabolism (Featured) -->
+        <div class="glass-box rounded-3xl p-8 border-2 border-amber-500/60 bg-emerald-950/70 flex flex-col justify-between space-y-6 relative hover:scale-[1.02] transition-all shadow-xl shadow-amber-500/10">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-widest shadow-md">
+            Most Popular
+          </div>
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-amber-400 font-semibold uppercase tracking-wider">Holistic Gut Protocol</div>
+            <h3 class="text-2xl font-serif font-bold text-white">The Ayurvedic Agni & Gut Reset</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-amber-400 font-serif">₹2,999</span>
+              <span class="text-xs text-slate-400">/ $49 USD (45 Mins)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Targeted clinical care for IBS, bloating, chronic acid reflux, sluggish metabolism, fatty liver, and food intolerances.
+            </p>
+            <ul class="text-xs space-y-2.5 text-slate-200 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Detailed 45-min Clinical Intake</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400"></i> Custom Herbal Prescription (Authentic Formulations)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400"></i> 4-Week Agni Rekindling Diet Protocol</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400"></i> WhatsApp Support for 14 Days</li>
+            </ul>
+          </div>
+          <a href="#consultation-booking" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider text-center transition-all shadow-lg shadow-amber-500/25">
+            Book Gut Reset
+          </a>
+        </div>
+
+        <!-- Package 3: Chronic Wellness Program -->
+        <div class="glass-box rounded-3xl p-8 border border-emerald-500/20 flex flex-col justify-between space-y-6 hover:scale-[1.02] transition-all">
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-cyan-400 font-semibold uppercase tracking-wider">Comprehensive 60-Day Care</div>
+            <h3 class="text-2xl font-serif font-bold text-white">Chronic Health & Hormonal Rebalance</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold text-amber-400 font-serif">₹5,499</span>
+              <span class="text-xs text-slate-400">/ $89 USD (60 Days)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Full lifestyle reversal program for PCOS, thyroid health, stubborn skin conditions (eczema/acne), stress, and chronic fatigue.
+            </p>
+            <ul class="text-xs space-y-2.5 text-slate-300 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Initial 60-min Deep Clinical Evaluation</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> 3 Follow-up Consultation Sessions</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Full Ayurvedic Detox & Rasayana (Rejuvenation)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i> Priority WhatsApp Q&A for 2 Months</li>
+            </ul>
+          </div>
+          <a href="#consultation-booking" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-300 hover:text-white border border-emerald-500/30 font-bold text-xs uppercase tracking-wider text-center transition-all">
+            Select Program
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Visual Herbal Encyclopedia (Income Stream #2 & SEO) -->
+    <section id="herbs" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Dravyaguna Vijnana</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Visual Herbal Encyclopedia</h2>
+          <p class="text-slate-400 text-sm">Authentic botanical pharmacology, verified clinical actions, and therapeutic preparations.</p>
+        </div>
+        
+        <!-- Herb Category Filters -->
+        <div class="flex flex-wrap gap-2 text-xs font-medium" id="herb-filters">
+          <button class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold herb-filter-btn" data-filter="all">All Herbs</button>
+          <button class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-slate-300 hover:text-white herb-filter-btn" data-filter="adaptogen">Adaptogens</button>
+          <button class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-slate-300 hover:text-white herb-filter-btn" data-filter="digestive">Digestives</button>
+          <button class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-slate-300 hover:text-white herb-filter-btn" data-filter="nootropic">Brain & Nerves</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="herb-grid">
+        
+        <!-- Herb 1: Ashwagandha -->
+        <div class="glass-box rounded-2xl p-6 border border-emerald-500/20 space-y-4 herb-card" data-category="adaptogen">
+          <div class="h-32 rounded-xl bg-gradient-to-tr from-amber-900/40 to-emerald-900/40 border border-white/5 flex items-center justify-center text-4xl">
+            🌱
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-amber-400 uppercase tracking-widest">Withania somnifera</div>
+            <h3 class="text-xl font-serif font-bold text-white">Ashwagandha</h3>
+            <p class="text-xs text-emerald-300 font-mono mt-0.5">Balances: Vata & Kapha ↓</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Premier Rasayana (rejuvenator). Lowers cortisol, supports adrenals, enhances deep sleep, and boosts physical vitality.
+          </p>
+          <div class="pt-2 border-t border-emerald-900/50 flex justify-between items-center text-[11px]">
+            <span class="text-slate-400">Rasa: Tikta, Kashaya</span>
+            <span class="text-amber-400 font-semibold">Veerya: Ushna (Warm)</span>
+          </div>
+        </div>
+
+        <!-- Herb 2: Brahmi -->
+        <div class="glass-box rounded-2xl p-6 border border-emerald-500/20 space-y-4 herb-card" data-category="nootropic">
+          <div class="h-32 rounded-xl bg-gradient-to-tr from-cyan-900/40 to-emerald-900/40 border border-white/5 flex items-center justify-center text-4xl">
+            🧠
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-amber-400 uppercase tracking-widest">Bacopa monnieri</div>
+            <h3 class="text-xl font-serif font-bold text-white">Brahmi</h3>
+            <p class="text-xs text-emerald-300 font-mono mt-0.5">Balances: Pitta & Vata ↓</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Renowned Medhya Rasayana. Enhances cognitive clarity, memory retention, synaptic plasticity, and soothes mental burnout.
+          </p>
+          <div class="pt-2 border-t border-emerald-900/50 flex justify-between items-center text-[11px]">
+            <span class="text-slate-400">Rasa: Tikta, Madhura</span>
+            <span class="text-cyan-400 font-semibold">Veerya: Sheeta (Cooling)</span>
+          </div>
+        </div>
+
+        <!-- Herb 3: Triphala -->
+        <div class="glass-box rounded-2xl p-6 border border-emerald-500/20 space-y-4 herb-card" data-category="digestive">
+          <div class="h-32 rounded-xl bg-gradient-to-tr from-emerald-900/40 to-amber-900/40 border border-white/5 flex items-center justify-center text-4xl">
+            🫐
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-amber-400 uppercase tracking-widest">Three Sacred Fruits</div>
+            <h3 class="text-xl font-serif font-bold text-white">Triphala</h3>
+            <p class="text-xs text-emerald-300 font-mono mt-0.5">Balances: All Tridoshas (V-P-K)</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Haritaki, Bibhitaki, and Amalaki. Gentle bowel regulation, prebiotic colon nourishment, and cellular detoxification.
+          </p>
+          <div class="pt-2 border-t border-emerald-900/50 flex justify-between items-center text-[11px]">
+            <span class="text-slate-400">Guna: Laghu, Ruksha</span>
+            <span class="text-emerald-400 font-semibold">Tridosha Shamaka</span>
+          </div>
+        </div>
+
+        <!-- Herb 4: Shatavari -->
+        <div class="glass-box rounded-2xl p-6 border border-emerald-500/20 space-y-4 herb-card" data-category="adaptogen">
+          <div class="h-32 rounded-xl bg-gradient-to-tr from-rose-900/40 to-emerald-900/40 border border-white/5 flex items-center justify-center text-4xl">
+            🌸
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-amber-400 uppercase tracking-widest">Asparagus racemosus</div>
+            <h3 class="text-xl font-serif font-bold text-white">Shatavari</h3>
+            <p class="text-xs text-emerald-300 font-mono mt-0.5">Balances: Pitta & Vata ↓</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Supreme female reproductive tonic & adaptogen. Balances estrogens, cools gastrointestinal inflammation, and hydrates tissues.
+          </p>
+          <div class="pt-2 border-t border-emerald-900/50 flex justify-between items-center text-[11px]">
+            <span class="text-slate-400">Rasa: Madhura, Tikta</span>
+            <span class="text-rose-400 font-semibold">Veerya: Sheeta (Cooling)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Canon Botanical Photography Showcase (Income Stream #2) -->
+    <section id="gallery" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Through the Canon Lens</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Botanical & Clinical Photography</h2>
+          <p class="text-slate-400 text-sm">Capturing the delicate geometry, micro-textures, and living essence of medicinal flora.</p>
+        </div>
+        <a href="#consultation-booking" class="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+          Inquire for High-Res Botanical Licensing & Prints →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="glass-box rounded-2xl overflow-hidden group">
+          <div class="h-64 bg-gradient-to-tr from-emerald-950 via-slate-900 to-emerald-900 flex flex-col justify-end p-6 relative">
+            <div class="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition-colors"></div>
+            <div class="relative z-10 space-y-1">
+              <span class="text-[10px] font-mono text-amber-400 uppercase">Macro Flora</span>
+              <h4 class="font-serif font-bold text-white text-lg">Fresh Ocimum sanctum (Tulsi)</h4>
+              <p class="text-xs text-slate-400">Shot on Canon DSLR · Natural Morning Sunlight</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-box rounded-2xl overflow-hidden group">
+          <div class="h-64 bg-gradient-to-tr from-amber-950 via-slate-900 to-amber-900 flex flex-col justify-end p-6 relative">
+            <div class="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors"></div>
+            <div class="relative z-10 space-y-1">
+              <span class="text-[10px] font-mono text-amber-400 uppercase">Apothecary</span>
+              <h4 class="font-serif font-bold text-white text-lg">Traditional Kwatha Decoction</h4>
+              <p class="text-xs text-slate-400">Shot on Canon DSLR · Slow Boiling Clay Pot</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-box rounded-2xl overflow-hidden group">
+          <div class="h-64 bg-gradient-to-tr from-cyan-950 via-slate-900 to-cyan-900 flex flex-col justify-end p-6 relative">
+            <div class="absolute inset-0 bg-cyan-500/5 group-hover:bg-cyan-500/10 transition-colors"></div>
+            <div class="relative z-10 space-y-1">
+              <span class="text-[10px] font-mono text-amber-400 uppercase">Roots & Barks</span>
+              <h4 class="font-serif font-bold text-white text-lg">Wild Glycyrrhiza glabra (Yashtimadhu)</h4>
+              <p class="text-xs text-slate-400">Shot on Canon DSLR · Botanical Texture Study</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog & Guides (Income Stream #3 - Affiliates & Education) -->
+    <section id="blog" class="space-y-8">
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Clinical Insights</span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Evidence-Based Ayurvedic Articles</h2>
+        <p class="text-slate-400 text-sm">Deep-dive protocols bridging classical Sanskrit texts with modern gastroenterology.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Article 1 -->
+        <article class="glass-box rounded-3xl p-6 border border-emerald-500/20 flex flex-col justify-between space-y-4 hover:border-amber-400/40 transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span class="text-emerald-400 font-semibold">GUT HEALTH</span>
+              <span>7 min read</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-white hover:text-amber-300 transition-colors">
+              The 21-Day Ayurvedic Agni Reset: How to Eliminate Gas, Bloating & Food Intolerances
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Why poor digestive fire is the root cause of chronic inflammation, and the exact CCF (Cumin-Coriander-Fennel) protocol to heal it.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-emerald-900/50 flex items-center justify-between text-xs">
+            <span class="text-amber-400 font-semibold">Read Full Protocol →</span>
+            <span class="text-[11px] text-slate-400">By Dr. Sunny Joshi</span>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="glass-box rounded-3xl p-6 border border-emerald-500/20 flex flex-col justify-between space-y-4 hover:border-amber-400/40 transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span class="text-amber-400 font-semibold">ADAPTOGENS</span>
+              <span>5 min read</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-white hover:text-amber-300 transition-colors">
+              Ashwagandha vs. Brahmi: Which Herb Do You Actually Need for High-Stress Work?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Comparing heating adaptogens versus cooling neuroprotectors so you don't aggravate your Pitta dosha by taking the wrong supplement.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-emerald-900/50 flex items-center justify-between text-xs">
+            <span class="text-amber-400 font-semibold">Read Full Protocol →</span>
+            <span class="text-[11px] text-slate-400">By Dr. Sunny Joshi</span>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="glass-box rounded-3xl p-6 border border-emerald-500/20 flex flex-col justify-between space-y-4 hover:border-amber-400/40 transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span class="text-cyan-400 font-semibold">DAILY ROUTINE</span>
+              <span>6 min read</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-white hover:text-amber-300 transition-colors">
+              Dinacharya 101: The Morning Routine of High-Energy Ayurvedic Physicians
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              From copper water to oil pulling (Gandusha) and Abhyanga massage — a realistic 15-minute daily routine for busy professionals.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-emerald-900/50 flex items-center justify-between text-xs">
+            <span class="text-amber-400 font-semibold">Read Full Protocol →</span>
+            <span class="text-[11px] text-slate-400">By Dr. Sunny Joshi</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Consultation Booking Form -->
+    <section id="consultation-booking" class="glass-box rounded-3xl p-8 sm:p-12 border border-emerald-500/30 relative">
+      <div class="max-w-3xl mx-auto space-y-8">
+        
+        <div class="text-center space-y-2">
+          <span class="text-amber-400 text-xs font-mono uppercase tracking-widest font-bold">Telemedicine & Clinic</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white">Book Your Consultation with Dr. Joshi</h2>
+          <p class="text-slate-400 text-sm max-w-xl mx-auto">
+            Fill in your details and health focus below. Our clinic will reach out via WhatsApp / Email within 24 hours with appointment timing and medical intake forms.
+          </p>
+        </div>
+
+        <form id="booking-form" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-slate-300 font-semibold">Full Name *</label>
+              <input type="text" id="patient-name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm" />
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-slate-300 font-semibold">WhatsApp Number (with Country Code) *</label>
+              <input type="tel" id="patient-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-slate-300 font-semibold">Email Address *</label>
+              <input type="email" id="patient-email" required placeholder="your.email@gmail.com" class="w-full px-4 py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm" />
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-slate-300 font-semibold">Preferred Consultation Package *</label>
+              <select id="patient-package" required class="w-full px-4 py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 text-white focus:outline-none focus:border-amber-400 text-sm">
+                <option value="Agni & Gut Reset (₹2,999 / $49)">The Ayurvedic Agni & Gut Reset (₹2,999 / $49)</option>
+                <option value="Dosha & Prakriti Analysis (₹1,499 / $29)">Dosha & Prakriti Analysis (₹1,499 / $29)</option>
+                <option value="Chronic Care 60-Day Program (₹5,499 / $89)">Chronic Health & Hormonal Rebalance (₹5,499 / $89)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-mono uppercase text-slate-300 font-semibold">Brief Health Concerns / Goals</label>
+            <textarea id="patient-notes" rows="3" placeholder="Tell us briefly about your symptoms (e.g. chronic acidity, hair fall, PCOS, stress, sleep issues)..." class="w-full px-4 py-3 rounded-xl bg-emerald-950/80 border border-emerald-800 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-amber-500/25">
+              Confirm & Request Appointment
+            </button>
+            <div class="text-xs text-slate-400 flex items-center gap-2">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> 100% Confidential Doctor-Patient Privacy
+            </div>
+          </div>
+        </form>
+
+        <!-- Booking Success Feedback -->
+        <div id="booking-success" class="hidden p-6 rounded-2xl bg-emerald-900/60 border border-emerald-500 text-center space-y-3">
+          <div class="text-3xl">🌿</div>
+          <h3 class="text-xl font-serif font-bold text-amber-300">Appointment Request Received</h3>
+          <p class="text-xs text-slate-200 max-w-md mx-auto">
+            Thank you! Dr. Sunny Joshi's clinic will reach out to you via WhatsApp / Email shortly to finalize your appointment time.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-emerald-900/40 py-12 px-6 lg:px-12 bg-[#08140c] text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-emerald-950">
+      
+      <div class="space-y-3">
+        <div class="font-serif font-bold text-white text-base">Dr. Sunny Joshi, BAMS</div>
+        <p class="text-slate-400 leading-relaxed text-[11px]">
+          Root-cause Ayurvedic healing, botanical research, and evidence-based nutrition protocols.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="font-mono text-amber-400 font-semibold uppercase text-[10px]">Quick Links</div>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="#services" class="hover:text-amber-300">Consultation Packages</a></li>
+          <li><a href="#quiz" class="hover:text-amber-300">Free Dosha Quiz</a></li>
+          <li><a href="#herbs" class="hover:text-amber-300">Herbal Database</a></li>
+          <li><a href="#blog" class="hover:text-amber-300">Clinical Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <div class="font-mono text-amber-400 font-semibold uppercase text-[10px]">Clinical Notice</div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Information provided on this site is for educational and wellness guidance. Registered Ayurvedic Practitioner (BAMS).
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="font-mono text-amber-400 font-semibold uppercase text-[10px]">Direct Contact</div>
+        <div class="text-[11px] space-y-1 text-slate-300">
+          <p>📧 joshisunny82194@gmail.com</p>
+          <p>🌐 Global Online Telemedicine</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+      <p>© 2026 Dr. Sunny Joshi, BAMS. All Rights Reserved.</p>
+      <p>Deployed globally on <span class="text-amber-400 font-semibold">Cloudflare Pages</span></p>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script src="assets/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
