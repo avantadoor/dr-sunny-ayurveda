@@ -1,122 +1,120 @@
-// Dr. Sunny Joshi, BAMS - Interactive Web Application Logic
+// Dr. Sunny Joshi, BAMS — interaction logic. No patient data leaves the browser except through the visitor's email app.
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile Menu Toggle
-  const mobileBtn = document.getElementById("mobile-menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
+  // Mobile navigation
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+
+  if (menuToggle && mobileNav) {
+    const closeMenu = () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      mobileNav.classList.remove("is-open");
+    };
+
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!open));
+      menuToggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      mobileNav.classList.toggle("is-open", !open);
     });
-    mobileMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
-    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   }
 
-  // 2. Interactive Dosha Quiz Calculator
+  // Dosha check — scoring and advice are unchanged from the original site.
   const quizForm = document.getElementById("dosha-quiz-form");
   const quizResult = document.getElementById("quiz-result");
-  const resultIcon = document.getElementById("result-icon");
   const resultTitle = document.getElementById("result-title");
   const resultDesc = document.getElementById("result-desc");
 
   if (quizForm && quizResult) {
-    quizForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      
-      const formData = new FormData(quizForm);
+    quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
       const scores = { vata: 0, pitta: 0, kapha: 0 };
-      
-      for (const [key, val] of formData.entries()) {
-        if (scores[val] !== undefined) {
-          scores[val]++;
-        }
+      for (const [, value] of new FormData(quizForm).entries()) {
+        if (scores[value] !== undefined) scores[value]++;
       }
 
-      // Determine dominant dosha
       let dominant = "vata";
-      let maxScore = scores.vata;
-      if (scores.pitta > maxScore) {
-        dominant = "pitta";
-        maxScore = scores.pitta;
-      }
-      if (scores.kapha > maxScore) {
-        dominant = "kapha";
-      }
+      if (scores.pitta > scores[dominant]) dominant = "pitta";
+      if (scores.kapha > scores[dominant]) dominant = "kapha";
 
-      // Display customized advice
-      quizResult.classList.remove("hidden");
       if (dominant === "vata") {
-        resultIcon.textContent = "💨";
         resultTitle.textContent = "Your Dominant Constitution: Vata (Air & Space)";
         resultDesc.textContent = "You show signs of Vata imbalance: variable digestion, irregular sleep, dry skin, and nervous system overactivation. Prioritize warm, grounding cooked meals, healthy fats (Ghee/Sesame), and a steady daily routine.";
       } else if (dominant === "pitta") {
-        resultIcon.textContent = "🔥";
         resultTitle.textContent = "Your Dominant Constitution: Pitta (Fire & Water)";
         resultDesc.textContent = "You show high Pitta activity: intense metabolism, tendency toward acid reflux, inflammation, and heat sensitivity. Favor cooling herbs (Brahmi, Shatavari, Coriander), avoid excess chili/fried foods, and practice cooling breathwork.";
       } else {
-        resultIcon.textContent = "🌱";
         resultTitle.textContent = "Your Dominant Constitution: Kapha (Earth & Water)";
         resultDesc.textContent = "You show Kapha dominance: heavy digestion, steady stamina, and tendency toward congestion or sluggishness. Favor pungent spices (Ginger, Black Pepper, Triphala), light warm meals, and daily vigorous exercise.";
       }
 
-      quizResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      quizResult.setAttribute("aria-hidden", "false");
+      quizResult.classList.add("is-visible");
+      quizResult.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     });
   }
 
-  // 3. Herb Encyclopedia Category Filtering
-  const filterBtns = document.querySelectorAll(".herb-filter-btn");
-  const herbCards = document.querySelectorAll(".herb-card");
+  // Package cards preselect the matching option in the booking form.
+  const packageSelect = document.getElementById("patient-package");
+  document.querySelectorAll("[data-package]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (packageSelect) packageSelect.value = link.dataset.package;
+    });
+  });
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
+  // Herb encyclopedia filters
+  const filterButtons = document.querySelectorAll(".filter");
+  const herbCards = document.querySelectorAll(".herb-card, .herb");
 
-      // Update button active styles
-      filterBtns.forEach(b => {
-        b.classList.remove("bg-amber-500", "text-slate-950", "font-bold");
-        b.classList.add("bg-emerald-950", "border", "border-emerald-800", "text-slate-300");
-      });
-      btn.classList.remove("bg-emerald-950", "border", "border-emerald-800", "text-slate-300");
-      btn.classList.add("bg-amber-500", "text-slate-950", "font-bold");
-
-      // Filter cards
-      herbCards.forEach(card => {
-        if (filter === "all" || card.dataset.category === filter) {
-          card.classList.remove("hidden");
-        } else {
-          card.classList.add("hidden");
-        }
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      herbCards.forEach((card) => {
+        card.hidden = !(filter === "all" || card.dataset.category === filter);
       });
     });
   });
 
-  // 4. Consultation Booking Form Submission & WhatsApp Forwarding
+  // Booking request: hand a prefilled email to the visitor's mail app.
   const bookingForm = document.getElementById("booking-form");
-  const bookingSuccess = document.getElementById("booking-success");
+  const bookingStatus = document.getElementById("booking-status");
 
   if (bookingForm) {
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-      const name = document.getElementById("patient-name").value.trim();
-      const phone = document.getElementById("patient-phone").value.trim();
-      const email = document.getElementById("patient-email").value.trim();
-      const pkg = document.getElementById("patient-package").value;
-      const notes = document.getElementById("patient-notes").value.trim();
+      const value = (id) => document.getElementById(id).value.trim();
+      const name = value("patient-name");
+      const phone = value("patient-phone");
+      const email = value("patient-email");
+      const pkg = value("patient-package");
+      const notes = value("patient-notes");
 
-      // Form notification feedback
-      bookingForm.classList.add("hidden");
-      if (bookingSuccess) {
-        bookingSuccess.classList.remove("hidden");
-      }
+      const subject = `Consultation request — ${pkg}`;
+      const body = [
+        "Hello Dr. Sunny Joshi,",
+        "",
+        "I would like to request a consultation.",
+        "",
+        `Name: ${name}`,
+        `Package: ${pkg}`,
+        `Email: ${email}`,
+        `WhatsApp number: ${phone}`,
+        `Health concerns / goals: ${notes || "N/A"}`,
+      ].join("\n");
 
-      // Pre-fill WhatsApp message option
-      const message = `Hello Dr. Sunny Joshi, I would like to book a consultation.\n\n*Name:* ${name}\n*Package:* ${pkg}\n*Email:* ${email}\n*Phone:* ${phone}\n*Health Notes:* ${notes || "N/A"}`;
-      const encodedMsg = encodeURIComponent(message);
-      
-      console.log("Appointment Request:", { name, phone, email, pkg, notes });
+      const mailto = `mailto:joshisunny82194@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const fallback = document.getElementById("booking-fallback");
+      if (fallback) fallback.href = mailto;
+      if (bookingStatus) bookingStatus.hidden = false;
+      window.location.href = mailto;
     });
   }
 });
