@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>चरक संहिता — Highlighted Textbook Compilation 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fcf8f0;
+  --paper: #fffdf9;
+  --ink: #23272f;
+  --muted: #5c6370;
+  --accent: #9a3412;
+  --accent-soft: #fdf0e6;
+  --blue: #1e4b8f;
+  --green: #146c4a;
+  --hot-bg: #fff3d6;
+  --hot-border: #d97706;
+  --warm-bg: #eef7f2;
+  --warm-border: #1f8a5b;
+  --line: #e5dccb;
+  --sidebar-w: 280px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.sanskrit {
+  font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", serif;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+.iast {
+  display: none;
+  font-family: "Noto Serif", Georgia, serif;
+  font-style: italic;
+  color: #4b5563;
+  font-size: 0.92em;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin-top: 4px;
+}
+body.show-iast .iast { display: block; }
+.meaning {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 2px solid #cbd5e1;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #2f3640;
+}
+.verse.hot .meaning {
+  background: rgba(255, 255, 255, 0.85);
+  border-left-color: var(--hot-border);
+}
+.verse.warm .meaning {
+  background: rgba(255, 255, 255, 0.85);
+  border-left-color: var(--warm-border);
+}
+.meaning b { color: var(--accent); font-weight: 700; }
+.verse.warm .meaning b { color: var(--green); }
+body.hide-meaning .meaning, body.hide-meaning .vimarsha, body.hide-meaning .concept-card { display: none; }
+.concept-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fffefb;
+  border: 1px solid #e7d7b8;
+  border-left: 3px solid var(--accent);
+}
+.verse.warm .concept-card { border-left-color: var(--warm-border); }
+.concept-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+.flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin-bottom: 8px;
+}
+.flow-node {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 12.2px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.flow-arrow {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 14px;
+}
+.concept-points {
+  margin: 4px 0 6px 18px;
+  padding: 0;
+  font-size: 13.2px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.concept-points li { margin: 2px 0; }
+.concept-eg {
+  margin-top: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #eef6ff;
+  border-left: 3px solid var(--blue);
+  font-size: 12.6px;
+  color: #1e3a5f;
+}
+.concept-logic {
+  margin-top: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  border-left: 3px solid var(--green);
+  font-size: 12.6px;
+  color: #14532d;
+}
+.meaning ul.m-pts {
+  margin: 4px 0 2px 16px;
+  padding: 0;
+}
+.meaning ul.m-pts li { margin: 2px 0; }
+details.vimarsha {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: #475569;
+  background: rgba(255,255,255,0.65);
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+details.vimarsha > summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+details.vimarsha > p { margin: 4px 0 2px; line-height: 1.55; }
+.badge-link { text-decoration: none; }
+.badge-link:hover { opacity: 0.85; text-decoration: none; }
+.ch-q-section {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px solid var(--line);
+}
+body.hide-q .ch-q-section { display: none; }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(252, 248, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.brand {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 16px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.search-input {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+  width: 190px;
+}
+.search-input:focus { outline: 2px solid rgba(154,52,18,.25); border-color: var(--accent); }
+
+/* Layout */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: sticky;
+  top: 54px;
+  height: calc(100vh - 54px);
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: #f7f1e5;
+  padding: 14px 12px 40px;
+}
+.sidebar h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.nav-sthana {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.nav-sthana a {
+  display: block;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.nav-sthana a.current {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.toc-ch {
+  display: block;
+  padding: 5px 8px;
+  margin: 2px 0;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.toc-ch:hover { background: var(--accent-soft); text-decoration: none; }
+.toc-ch.hot { font-weight: 600; border-left: 3px solid var(--hot-border); padding-left: 6px; }
+.toc-ch.warm { border-left: 3px solid var(--warm-border); padding-left: 6px; }
+.toc-topics { padding-left: 12px; margin: 2px 0 6px; }
+.toc-topics a {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.toc-topics a.hot { color: #92400e; font-weight: 600; }
+.toc-topics a.warm { color: #166534; }
+
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 26px 28px 80px;
+}
+
+/* Index / Cover */
+.hero {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--accent);
+  border-radius: 12px;
+  padding: 36px 28px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 30px;
+  font-family: "Noto Serif Devanagari", serif;
+}
+.hero .sub { color: var(--blue); font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+.hero .meta { color: var(--muted); font-size: 13px; max-width: 680px; margin: 0 auto; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 18px 0 26px;
+}
+.stat-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat-card .num { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sthana-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+.sthana-card {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--ink);
+  transition: transform .12s, box-shadow .12s;
+}
+.sthana-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.06); text-decoration: none; }
+.sthana-card h3 { margin: 0 0 4px; color: var(--accent); font-size: 17px; }
+.sthana-card .en { font-size: 12.5px; color: var(--blue); font-weight: 600; }
+.sthana-card .info { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Tables */
+table.idx-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 24px;
+  font-size: 13px;
+}
+table.idx-table th {
+  background: #efe7d6;
+  color: var(--blue);
+  font-weight: 700;
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+table.idx-table td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #ede5d5;
+  vertical-align: top;
+}
+table.idx-table tr.hot { background: var(--hot-bg); }
+table.idx-table tr.warm { background: var(--warm-bg); }
+.num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Chapter sections */
+.sthana-banner {
+  background: linear-gradient(135deg, #9a3412, #7c2d12);
+  color: #fff;
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 26px;
+}
+.sthana-banner h1 { margin: 0; font-size: 28px; font-family: "Noto Serif Devanagari", serif; }
+.sthana-banner .sub { opacity: 0.9; font-size: 14px; margin-top: 4px; }
+
+.chapter {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 10px rgba(35, 39, 47, 0.03);
+}
+.ch-header {
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.ch-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: var(--accent);
+  font-family: "Noto Serif Devanagari", serif;
+}
+.ch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  align-items: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-hot { background: #fde68a; color: #78350f; }
+.badge-warm { background: #d1fae5; color: #065f46; }
+.badge-pyq { background: #fee2e2; color: #991b1b; }
+.badge-dpp { background: #dbeafe; color: #1e40af; }
+.badge-pdf { background: #f3f4f6; color: #374151; }
+
+/* Adhikarana (topic) blocks */
+.adhi {
+  margin: 18px 0;
+  padding-top: 4px;
+}
+.adhi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #f5efe2;
+  border-left: 4px solid var(--blue);
+  margin-bottom: 10px;
+}
+.adhi.hot > .adhi-head {
+  background: #fdecc8;
+  border-left-color: var(--hot-border);
+}
+.adhi.warm > .adhi-head {
+  background: #e6f4ec;
+  border-left-color: var(--warm-border);
+}
+.adhi-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--blue);
+  font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", serif;
+}
+.adhi.hot > .adhi-head .adhi-title { color: #78350f; }
+.adhi.warm > .adhi-head .adhi-title { color: #14532d; }
+.adhi-range { font-size: 12px; color: var(--muted); }
+
+/* Verses */
+.verse {
+  padding: 9px 12px;
+  margin: 6px 0;
+  border-radius: 7px;
+  border-left: 3px solid transparent;
+}
+.verse.hot {
+  background: var(--hot-bg);
+  border-left-color: var(--hot-border);
+}
+.verse.warm {
+  background: var(--warm-bg);
+  border-left-color: var(--warm-border);
+}
+.verse-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.verse-text {
+  font-size: 16px;
+  flex: 1;
+}
+.verse.gadya .verse-text { font-size: 15px; }
+.verse-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.pushpika {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: #f6f0e4;
+  border-radius: 7px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Question boxes */
+details.qbox {
+  margin: 10px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf7f2;
+  overflow: hidden;
+}
+details.qbox.has-pyq { border-color: #f59e0b; background: #fffbf0; }
+details.qbox > summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #f1e9d8;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.qbox.has-pyq > summary { background: #fde68a; color: #78350f; }
+.qbox-body { padding: 10px 14px; }
+.q-item {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2d8c5;
+  font-size: 13.5px;
+}
+.q-item:last-child { border-bottom: none; }
+.q-stem { font-weight: 600; color: var(--ink); }
+.q-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2px 14px;
+  font-size: 12.5px;
+  color: #374151;
+  margin-top: 4px;
+}
+.q-ans {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+}
+body.hide-ans .q-ans .ans-val { display: none; }
+body.hide-ans .q-ans::before { content: "उत्तर छिपा है — Show Answers दबाएँ"; color: var(--muted); font-weight: 400; }
+body.hide-mcq .qbox { display: none; }
+
+/* Highlight-only filter */
+body.only-highlighted .verse.none { display: none; }
+body.only-highlighted .adhi.none { display: none; }
+body.only-highlighted .pushpika { display: none; }
+
+/* Search hiding */
+.search-hidden { display: none !important; }
+
+/* Legend box */
+.legend {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+}
+.legend-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+
+.ch-pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 16px 14px 60px; }
+}
+
+@media print {
+  .topbar, .sidebar, .ch-pager { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  .main { max-width: 100%; padding: 0; }
+  .chapter { border: none; box-shadow: none; padding: 0; page-break-before: always; }
+  .chapter:first-of-type { page-break-before: auto; }
+  .verse.hot, .verse.warm, .adhi-head, details.qbox.has-pyq > summary {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  details.qbox { break-inside: avoid; }
+  .verse { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">📚 चरक संहिता — Smart Textbook 2027</div>
+  <div class="toolbar-group">
+    <a class="btn" href="/apps/" style="text-decoration:none;">← Apps</a>
+    <button class="btn" onclick="window.print()">🖨 Print / PDF</button>
+  </div>
+</header>
+<main class="main" style="max-width:1020px;">
+  <div class="hero">
+    <h1>चरक संहिता — सम्पूर्ण अध्ययन संस्करण 2027</h1>
+    <div class="sub">मूल क्रम में (Sthana → Adhyaya → Adhikarana → Shloka) • पूछे गए श्लोक व विषय हाइलाइटेड</div>
+    <div class="meta">
+      आधिकारिक स्रोत: <b>NIIMH e-Caraka Samhita</b> (शुद्ध देवनागरी पाठ + अधिकरण शीर्षक) •
+      <b>Ayuguru DPP 2027</b> (5760 प्रश्न) •
+      <b>AIAPGET PYQ 2021–2025</b> (263 Charak-mapped प्रश्न) •
+      आपकी PDF से पृष्ठ-सन्दर्भ सहित
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="num">120</div><div class="lbl">अध्याय (8 स्थान · 126 इकाइयाँ)</div></div>
+    <div class="stat-card"><div class="num">10379</div><div class="lbl">मूल श्लोक / गद्य (NIIMH शुद्ध पाठ)</div></div>
+    <div class="stat-card"><div class="num">598</div><div class="lbl">🔥 अति-महत्वपूर्ण श्लोक</div></div>
+    <div class="stat-card"><div class="num">2311</div><div class="lbl">⭐ DPP-परीक्षित श्लोक</div></div>
+    <div class="stat-card"><div class="num">5760</div><div class="lbl">DPP 2027 प्रश्न (3426 सीधे विषय से जुड़े)</div></div>
+    <div class="stat-card"><div class="num">263</div><div class="lbl">AIAPGET PYQ (2021–2025)</div></div>
+  </div>
+
+  <div class="legend">
+    <b>इस टेक्स्टबुक का उपयोग कैसे करें:</b>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:var(--hot-bg);border:1px solid var(--hot-border)"></span> <b>🔥 अति-महत्वपूर्ण</b> (AIAPGET PYQ या DPP ≥ 3 बार)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--warm-bg);border:1px solid var(--warm-border)"></span> <b>⭐ महत्वपूर्ण</b> (DPP 1–2 बार)</span>
+      <div style="margin-top:8px;">शुद्ध मूल क्रम में <b>श्लोक + वेक्टर फ्लोचार्ट + याद रखने का लॉजिक + उदाहरण</b> — बिल्कुल साफ टेक्स्टबुक (बिना अलग प्रश्न-सूची के)। ऊपर <b>Highlighted Only</b>, <b>अर्थ / Flowchart</b>, <b>IAST</b>, <b>Search</b> और <b>Print / PDF</b> बटन हैं।</div>
+    </div>
+  </div>
+
+  <h2 style="color:var(--accent);margin:10px 0 8px;">स्थान चुनें (Read by Sthana)</h2>
+  <div class="sthana-cards"><a class="sthana-card" href="sutra.html"><h3>सूत्रस्थान</h3><div class="en">Sutrasthana · 30 अध्याय</div><div class="info">DPP: <b>1397</b> · PYQ: <b>53</b><br>🔥 67 श्लोक · ⭐ 365 श्लोक</div></a><a class="sthana-card" href="nidana.html"><h3>निदानस्थान</h3><div class="en">Nidanasthana · 8 अध्याय</div><div class="info">DPP: <b>282</b> · PYQ: <b>27</b><br>🔥 11 श्लोक · ⭐ 33 श्लोक</div></a><a class="sthana-card" href="vimana.html"><h3>विमानस्थान</h3><div class="en">Vimanasthana · 8 अध्याय</div><div class="info">DPP: <b>311</b> · PYQ: <b>19</b><br>🔥 17 श्लोक · ⭐ 34 श्लोक</div></a><a class="sthana-card" href="sharira.html"><h3>शारीरस्थान</h3><div class="en">Sharirasthana · 8 अध्याय</div><div class="info">DPP: <b>447</b> · PYQ: <b>35</b><br>🔥 73 श्लोक · ⭐ 40 श्लोक</div></a><a class="sthana-card" href="indriya.html"><h3>इन्द्रियस्थान</h3><div class="en">Indriyasthana · 12 अध्याय</div><div class="info">DPP: <b>125</b> · PYQ: <b>1</b><br>🔥 11 श्लोक · ⭐ 21 श्लोक</div></a><a class="sthana-card" href="chikitsa.html"><h3>चिकित्सास्थान</h3><div class="en">Chikitsasthana · 30 अध्याय</div><div class="info">DPP: <b>2193</b> · PYQ: <b>95</b><br>🔥 262 श्लोक · ⭐ 1400 श्लोक</div></a><a class="sthana-card" href="kalpa.html"><h3>कल्पस्थान</h3><div class="en">Kalpasthana · 12 अध्याय</div><div class="info">DPP: <b>158</b> · PYQ: <b>17</b><br>🔥 8 श्लोक · ⭐ 36 श्लोक</div></a><a class="sthana-card" href="siddhi.html"><h3>सिद्धिस्थान</h3><div class="en">Siddhisthana · 12 अध्याय</div><div class="info">DPP: <b>847</b> · PYQ: <b>16</b><br>🔥 126 श्लोक · ⭐ 348 श्लोक</div></a></div>
+
+  <h2 style="color:var(--accent);margin:26px 0 6px;">🏆 Top-15 अध्याय (2027 के लिए प्राथमिकता)</h2>
+  <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px;">AIAPGET के 100 प्रश्नों में चरक संहिता से ~30 प्रश्न मानकर: DPP भार (35%) + 5-साल AIAPGET PYQ (50%) + हाल के 2 साल का ट्रेंड (15%)</p>
+  <table class="idx-table">
+    <thead><tr><th>अध्याय</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">हाल के 2 साल</th><th class="num-col">अनुमान 2027</th></tr></thead>
+    <tbody><tr class="hot"><td><a href="sharira.html#ch-sharira-4"><b>शारीरस्थान अ. 4</b> — महतीगर्भावक्रान्तिशारीरम्</a></td><td class="num-col">50</td><td class="num-col">18</td><td class="num-col">7</td><td class="num-col"><b>1.4</b></td></tr><tr class="hot"><td><a href="siddhi.html#ch-siddhi-5"><b>सिद्धिस्थान अ. 5</b> — नेत्रबस्तिव्यापत्सिद्धिः</a></td><td class="num-col">50</td><td class="num-col">15</td><td class="num-col">6</td><td class="num-col"><b>1.2</b></td></tr><tr class="hot"><td><a href="chikitsa.html#ch-chikitsa-23"><b>चिकित्सास्थान अ. 23</b> — विषचिकित्सितम्</a></td><td class="num-col">111</td><td class="num-col">14</td><td class="num-col">4</td><td class="num-col"><b>1.2</b></td></tr><tr class="hot"><td><a href="nidana.html#ch-nidana-5"><b>निदानस्थान अ. 5</b> — कुष्ठनिदानम्</a></td><td class="num-col">30</td><td class="num-col">14</td><td class="num-col">6</td><td class="num-col"><b>1.1</b></td></tr><tr class="warm"><td><a href="sharira.html#ch-sharira-7"><b>शारीरस्थान अ. 7</b> — शरीरसङ्ख्याशारीरम्</a></td><td class="num-col">37</td><td class="num-col">12</td><td class="num-col">6</td><td class="num-col"><b>1.0</b></td></tr><tr class="warm"><td><a href="sutra.html#ch-sutra-14"><b>सूत्रस्थान अ. 14</b> — स्वेदाध्यायः</a></td><td class="num-col">50</td><td class="num-col">11</td><td class="num-col">4</td><td class="num-col"><b>0.9</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-25"><b>चिकित्सास्थान अ. 25</b> — द्विव्रणीयचिकित्सितम्</a></td><td class="num-col">100</td><td class="num-col">8</td><td class="num-col">6</td><td class="num-col"><b>0.9</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-21"><b>चिकित्सास्थान अ. 21</b> — विसर्पचिकित्सितम्</a></td><td class="num-col">46</td><td class="num-col">10</td><td class="num-col">3</td><td class="num-col"><b>0.8</b></td></tr><tr class="warm"><td><a href="sutra.html#ch-sutra-1"><b>सूत्रस्थान अ. 1</b> — दीर्घञ्जीवितीयोऽध्यायः</a></td><td class="num-col">44</td><td class="num-col">8</td><td class="num-col">4</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-30"><b>चिकित्सास्थान अ. 30</b> — योनिव्यापच्चिकित्सितम्</a></td><td class="num-col">144</td><td class="num-col">6</td><td class="num-col">2</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-3"><b>चिकित्सास्थान अ. 3</b> — ज्वरचिकित्सितम्</a></td><td class="num-col">87</td><td class="num-col">6</td><td class="num-col">4</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td><a href="vimana.html#ch-vimana-2"><b>विमानस्थान अ. 2</b> — त्रिविधकुक्षीयविमानम्</a></td><td class="num-col">40</td><td class="num-col">8</td><td class="num-col">3</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-7"><b>चिकित्सास्थान अ. 7</b> — कुष्ठचिकित्सितम्</a></td><td class="num-col">75</td><td class="num-col">8</td><td class="num-col">1</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-1-1"><b>चिकित्सास्थान अ. 1</b> — रसायनाध्यायः - अभयामलकीयरसायनपादः</a></td><td class="num-col">40</td><td class="num-col">7</td><td class="num-col">4</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td><a href="chikitsa.html#ch-chikitsa-12"><b>चिकित्सास्थान अ. 12</b> — श्वयथुचिकित्सितम्</a></td><td class="num-col">68</td><td class="num-col">6</td><td class="num-col">4</td><td class="num-col"><b>0.6</b></td></tr></tbody>
+  </table>
+
+  <h2 style="color:var(--accent);margin:26px 0 6px;">📊 AIAPGET PYQ वितरण (2021–2025)</h2>
+  <table class="idx-table">
+    <thead><tr><th>स्थान</th><th class="num-col">2021</th><th class="num-col">2022</th><th class="num-col">2023</th><th class="num-col">2024</th><th class="num-col">2025</th></tr></thead>
+    <tbody><tr><td><b>सूत्रस्थान</b></td><td class="num-col">10</td><td class="num-col">9</td><td class="num-col">12</td><td class="num-col">13</td><td class="num-col">9</td></tr><tr><td><b>निदानस्थान</b></td><td class="num-col">2</td><td class="num-col">5</td><td class="num-col">8</td><td class="num-col">8</td><td class="num-col">4</td></tr><tr><td><b>विमानस्थान</b></td><td class="num-col">2</td><td class="num-col">1</td><td class="num-col">10</td><td class="num-col">3</td><td class="num-col">3</td></tr><tr><td><b>शारीरस्थान</b></td><td class="num-col">8</td><td class="num-col">6</td><td class="num-col">5</td><td class="num-col">8</td><td class="num-col">8</td></tr><tr><td><b>इन्द्रियस्थान</b></td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col">0</td></tr><tr><td><b>चिकित्सास्थान</b></td><td class="num-col">19</td><td class="num-col">13</td><td class="num-col">18</td><td class="num-col">24</td><td class="num-col">21</td></tr><tr><td><b>कल्पस्थान</b></td><td class="num-col">3</td><td class="num-col">2</td><td class="num-col">5</td><td class="num-col">4</td><td class="num-col">3</td></tr><tr><td><b>सिद्धिस्थान</b></td><td class="num-col">3</td><td class="num-col">4</td><td class="num-col">3</td><td class="num-col">4</td><td class="num-col">2</td></tr></tbody>
+  </table>
+
+  <h2 style="color:var(--accent);margin:28px 0 4px;">🗂 Master Index — सम्पूर्ण 120 अध्याय</h2>
+  <h2 style="color:var(--blue);margin:22px 0 6px;">सूत्रस्थान (Sutrasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="hot"><td class="num-col">1</td><td><a href="sutra.html#ch-sutra-1">🔥 दीर्घञ्जीवितीयोऽध्यायः</a></td><td class="num-col">2</td><td class="num-col">44</td><td class="num-col">8</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td class="num-col">2</td><td><a href="sutra.html#ch-sutra-2">⭐ अपामार्गतण्डुलीयोऽध्यायः</a></td><td class="num-col">43</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">3</td><td><a href="sutra.html#ch-sutra-3">⭐ आरग्वधीयोऽध्यायः</a></td><td class="num-col">51</td><td class="num-col">25</td><td class="num-col">1</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">4</td><td><a href="sutra.html#ch-sutra-4">⭐ षड्विरेचनशताश्रितीयोऽध्यायः</a></td><td class="num-col">57</td><td class="num-col">50</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">5</td><td><a href="sutra.html#ch-sutra-5">⭐ मात्राशितीयोऽध्यायः</a></td><td class="num-col">88</td><td class="num-col">51</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">6</td><td><a href="sutra.html#ch-sutra-6">⭐ तस्याशितीयोऽध्यायः</a></td><td class="num-col">111</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">7</td><td><a href="sutra.html#ch-sutra-7">⭐ नवेगान्धारणीयोऽध्यायः</a></td><td class="num-col">123</td><td class="num-col">48</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="sutra.html#ch-sutra-8">⭐ इन्द्रियोपक्रमणीयोऽध्यायः</a></td><td class="num-col">155</td><td class="num-col">30</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">9</td><td><a href="sutra.html#ch-sutra-9">⭐ खुड्डाकचतुष्पादोऽध्यायः</a></td><td class="num-col">160</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">10</td><td><a href="sutra.html#ch-sutra-10">⭐ महाचतुष्पादोऽध्यायः</a></td><td class="num-col">164</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">11</td><td><a href="sutra.html#ch-sutra-11">⭐ तिस्रैषणीयोऽध्यायः</a></td><td class="num-col">179</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">12</td><td><a href="sutra.html#ch-sutra-12">⭐ वातकलाकलीयोऽध्यायः</a></td><td class="num-col">194</td><td class="num-col">50</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="hot"><td class="num-col">13</td><td><a href="sutra.html#ch-sutra-13">🔥 स्नेहाध्यायः</a></td><td class="num-col">210</td><td class="num-col">47</td><td class="num-col">5</td><td class="num-col"><b>0.5</b></td></tr><tr class="hot"><td class="num-col">14</td><td><a href="sutra.html#ch-sutra-14">🔥 स्वेदाध्यायः</a></td><td class="num-col">232</td><td class="num-col">50</td><td class="num-col">11</td><td class="num-col"><b>0.9</b></td></tr><tr class="warm"><td class="num-col">15</td><td><a href="sutra.html#ch-sutra-15">⭐ उपकल्पनीयोऽध्यायः</a></td><td class="num-col">250</td><td class="num-col">50</td><td class="num-col">3</td><td class="num-col"><b>0.3</b></td></tr><tr class="warm"><td class="num-col">16</td><td><a href="sutra.html#ch-sutra-16">⭐ चिकित्साप्राभृतीयोऽध्यायः</a></td><td class="num-col">264</td><td class="num-col">50</td><td class="num-col">1</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">17</td><td><a href="sutra.html#ch-sutra-17">⭐ कियन्तःशिरसीयोऽध्यायः</a></td><td class="num-col">307</td><td class="num-col">49</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">18</td><td><a href="sutra.html#ch-sutra-18">🔥 त्रिशोथीयोऽध्यायः</a></td><td class="num-col">323</td><td class="num-col">50</td><td class="num-col">5</td><td class="num-col"><b>0.4</b></td></tr><tr class="warm"><td class="num-col">19</td><td><a href="sutra.html#ch-sutra-19">⭐ अष्टोदरीयोऽध्यायः</a></td><td class="num-col">330</td><td class="num-col">50</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">20</td><td><a href="sutra.html#ch-sutra-20">⭐ महारोगाध्यायः</a></td><td class="num-col">336</td><td class="num-col">50</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">21</td><td><a href="sutra.html#ch-sutra-21">⭐ अष्टौनिन्दितीयोऽध्यायः</a></td><td class="num-col">342</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">22</td><td><a href="sutra.html#ch-sutra-22">⭐ लङ्घनबृंहणीयोऽध्यायः</a></td><td class="num-col">354</td><td class="num-col">51</td><td class="num-col">3</td><td class="num-col"><b>0.3</b></td></tr><tr class="warm"><td class="num-col">23</td><td><a href="sutra.html#ch-sutra-23">⭐ सन्तर्पणीयोऽध्यायः</a></td><td class="num-col">366</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">24</td><td><a href="sutra.html#ch-sutra-24">⭐ विधिशोणितीयोऽध्यायः</a></td><td class="num-col">371</td><td class="num-col">48</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">25</td><td><a href="sutra.html#ch-sutra-25">⭐ यज्जःपुरुषीयोऽध्यायः</a></td><td class="num-col">384</td><td class="num-col">55</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">26</td><td><a href="sutra.html#ch-sutra-26">⭐ आत्रेयभद्रकाप्यीयोऽध्यायः</a></td><td class="num-col">444</td><td class="num-col">55</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">27</td><td><a href="sutra.html#ch-sutra-27">⭐ अन्नपानविध्यध्यायः</a></td><td class="num-col">465</td><td class="num-col">48</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">28</td><td><a href="sutra.html#ch-sutra-28">⭐ विविधाशितपीतीयोऽध्यायः</a></td><td class="num-col">486</td><td class="num-col">50</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">29</td><td><a href="sutra.html#ch-sutra-29">⭐ दशप्राणायतनीयोऽध्यायः</a></td><td class="num-col">497</td><td class="num-col">15</td><td class="num-col">1</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">30</td><td><a href="sutra.html#ch-sutra-30">⭐ अर्थेदशमहामूलीयोऽध्यायः</a></td><td class="num-col">512</td><td class="num-col">41</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">निदानस्थान (Nidanasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="warm"><td class="num-col">1</td><td><a href="nidana.html#ch-nidana-1">⭐ ज्वरनिदानम्</a></td><td class="num-col">524</td><td class="num-col">55</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class=""><td class="num-col">2</td><td><a href="nidana.html#ch-nidana-2">रक्तपित्तनिदानम्</a></td><td class="num-col">537</td><td class="num-col">8</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">3</td><td><a href="nidana.html#ch-nidana-3">⭐ गुल्मनिदानम्</a></td><td class="num-col">550</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">4</td><td><a href="nidana.html#ch-nidana-4">प्रमेहनिदानम्</a></td><td class="num-col">563</td><td class="num-col">29</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">5</td><td><a href="nidana.html#ch-nidana-5">🔥 कुष्ठनिदानम्</a></td><td class="num-col">572</td><td class="num-col">30</td><td class="num-col">14</td><td class="num-col"><b>1.1</b></td></tr><tr class="hot"><td class="num-col">6</td><td><a href="nidana.html#ch-nidana-6">🔥 शोषनिदानम्</a></td><td class="num-col">585</td><td class="num-col">40</td><td class="num-col">6</td><td class="num-col"><b>0.5</b></td></tr><tr class="hot"><td class="num-col">7</td><td><a href="nidana.html#ch-nidana-7">🔥 उन्मादनिदानम्</a></td><td class="num-col">598</td><td class="num-col">40</td><td class="num-col">5</td><td class="num-col"><b>0.5</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="nidana.html#ch-nidana-8">⭐ अपस्मारनिदानम्</a></td><td class="num-col">612</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">विमानस्थान (Vimanasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class=""><td class="num-col">1</td><td><a href="vimana.html#ch-vimana-1">रसविमानम्</a></td><td class="num-col">628</td><td class="num-col">8</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">2</td><td><a href="vimana.html#ch-vimana-2">🔥 त्रिविधकुक्षीयविमानम्</a></td><td class="num-col">630</td><td class="num-col">40</td><td class="num-col">8</td><td class="num-col"><b>0.7</b></td></tr><tr class="hot"><td class="num-col">3</td><td><a href="vimana.html#ch-vimana-3">🔥 जनपदोद्ध्वंसनीयविमानम्</a></td><td class="num-col">646</td><td class="num-col">36</td><td class="num-col">9</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td class="num-col">4</td><td><a href="vimana.html#ch-vimana-4">⭐ त्रिविधरोगविशेषविज्ञानीयविमानम्</a></td><td class="num-col">652</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">5</td><td><a href="vimana.html#ch-vimana-5">⭐ स्रोतोविमानम्</a></td><td class="num-col">659</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">6</td><td><a href="vimana.html#ch-vimana-6">⭐ रोगानीकविमानम्</a></td><td class="num-col">672</td><td class="num-col">30</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">7</td><td><a href="vimana.html#ch-vimana-7">⭐ व्याधितरूपीयविमानम्</a></td><td class="num-col">685</td><td class="num-col">48</td><td class="num-col">2</td><td class="num-col"><b>0.3</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="vimana.html#ch-vimana-8">⭐ रोगभिषग्जितीयविमानम्</a></td><td class="num-col">729</td><td class="num-col">69</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">शारीरस्थान (Sharirasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="warm"><td class="num-col">1</td><td><a href="sharira.html#ch-sharira-1">⭐ कतिधापुरुषीयशारीरम्</a></td><td class="num-col">772</td><td class="num-col">49</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">2</td><td><a href="sharira.html#ch-sharira-2">⭐ अतुल्यगोत्रीयशारीरम्</a></td><td class="num-col">816</td><td class="num-col">38</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">3</td><td><a href="sharira.html#ch-sharira-3">⭐ खुड्डिकागर्भावक्रान्तिशारीरम्</a></td><td class="num-col">833</td><td class="num-col">26</td><td class="num-col">1</td><td class="num-col"><b>0.1</b></td></tr><tr class="hot"><td class="num-col">4</td><td><a href="sharira.html#ch-sharira-4">🔥 महतीगर्भावक्रान्तिशारीरम्</a></td><td class="num-col">851</td><td class="num-col">50</td><td class="num-col">18</td><td class="num-col"><b>1.4</b></td></tr><tr class="warm"><td class="num-col">5</td><td><a href="sharira.html#ch-sharira-5">⭐ पुरुषविचयशारीरम्</a></td><td class="num-col">863</td><td class="num-col">51</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">6</td><td><a href="sharira.html#ch-sharira-6">⭐ शरीरविचयशारीरम्</a></td><td class="num-col">874</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">7</td><td><a href="sharira.html#ch-sharira-7">🔥 शरीरसङ्ख्याशारीरम्</a></td><td class="num-col">886</td><td class="num-col">37</td><td class="num-col">12</td><td class="num-col"><b>1.0</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="sharira.html#ch-sharira-8">⭐ जातिसूत्रीयशारीरम्</a></td><td class="num-col">940</td><td class="num-col">146</td><td class="num-col">3</td><td class="num-col"><b>0.5</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">इन्द्रियस्थान (Indriyasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="warm"><td class="num-col">1</td><td><a href="indriya.html#ch-indriya-1">⭐ वर्णस्वरीयमिन्द्रियम्</a></td><td class="num-col">949</td><td class="num-col">98</td><td class="num-col">0</td><td class="num-col"><b>0.2</b></td></tr><tr class=""><td class="num-col">2</td><td><a href="indriya.html#ch-indriya-2">पुष्पितकमिन्द्रियम्</a></td><td class="num-col">954</td><td class="num-col">4</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">3</td><td><a href="indriya.html#ch-indriya-3">परिमर्शनीयमिन्द्रियम्</a></td><td class="num-col">958</td><td class="num-col">1</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">4</td><td><a href="indriya.html#ch-indriya-4">इन्द्रियानीकमिन्द्रियम्</a></td><td class="num-col">963</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">5</td><td><a href="indriya.html#ch-indriya-5">पूर्वरूपीयमिन्द्रियम्</a></td><td class="num-col">968</td><td class="num-col">6</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">6</td><td><a href="indriya.html#ch-indriya-6">कतमानिशरीरीयमिन्द्रियम्</a></td><td class="num-col">973</td><td class="num-col">4</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">7</td><td><a href="indriya.html#ch-indriya-7">पन्नरूपीयमिन्द्रियम्</a></td><td class="num-col">978</td><td class="num-col">12</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">8</td><td><a href="indriya.html#ch-indriya-8">अवाक्शिरसीयमिन्द्रियम्</a></td><td class="num-col">986</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">9</td><td><a href="indriya.html#ch-indriya-9">यस्यश्यावनिमित्तीयमिन्द्रियम्</a></td><td class="num-col">989</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">10</td><td><a href="indriya.html#ch-indriya-10">⭐ सद्योमरणीयमिन्द्रियम्</a></td><td class="num-col">995</td><td class="num-col">0</td><td class="num-col">1</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">11</td><td><a href="indriya.html#ch-indriya-11">अणुज्योतीयमिन्द्रियम्</a></td><td class="num-col">1001</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">12</td><td><a href="indriya.html#ch-indriya-12">गोमयचूर्णीयमिन्द्रियम्</a></td><td class="num-col">1007</td><td class="num-col">0</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">चिकित्सास्थान (Chikitsasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="hot"><td class="num-col">1</td><td><a href="chikitsa.html#ch-chikitsa-1-1">🔥 रसायनाध्यायः - अभयामलकीयरसायनपादः</a></td><td class="num-col">20</td><td class="num-col">40</td><td class="num-col">7</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td class="num-col">2</td><td><a href="chikitsa.html#ch-chikitsa-2-1">⭐ वाजीकरणाऽध्यायः - संयोगशरमूलीयो वाजीकरणपादः</a></td><td class="num-col">26</td><td class="num-col">101</td><td class="num-col">1</td><td class="num-col"><b>0.3</b></td></tr><tr class="hot"><td class="num-col">3</td><td><a href="chikitsa.html#ch-chikitsa-3">🔥 ज्वरचिकित्सितम्</a></td><td class="num-col">32</td><td class="num-col">87</td><td class="num-col">6</td><td class="num-col"><b>0.7</b></td></tr><tr class="warm"><td class="num-col">4</td><td><a href="chikitsa.html#ch-chikitsa-4">⭐ रक्तपित्तचिकित्सितम्</a></td><td class="num-col">38</td><td class="num-col">45</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">5</td><td><a href="chikitsa.html#ch-chikitsa-5">⭐ गुल्मचिकित्सितम्</a></td><td class="num-col">44</td><td class="num-col">51</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">6</td><td><a href="chikitsa.html#ch-chikitsa-6">🔥 प्रमेहचिकित्सितम्</a></td><td class="num-col">49</td><td class="num-col">46</td><td class="num-col">6</td><td class="num-col"><b>0.5</b></td></tr><tr class="hot"><td class="num-col">7</td><td><a href="chikitsa.html#ch-chikitsa-7">🔥 कुष्ठचिकित्सितम्</a></td><td class="num-col">54</td><td class="num-col">75</td><td class="num-col">8</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="chikitsa.html#ch-chikitsa-8">⭐ राजयक्ष्मचिकित्सितम्</a></td><td class="num-col">60</td><td class="num-col">65</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">9</td><td><a href="chikitsa.html#ch-chikitsa-9">⭐ उन्मादचिकित्सितम्</a></td><td class="num-col">66</td><td class="num-col">75</td><td class="num-col">2</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">10</td><td><a href="chikitsa.html#ch-chikitsa-10">⭐ अपस्मारचिकित्सितम्</a></td><td class="num-col">71</td><td class="num-col">70</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class=""><td class="num-col">11</td><td><a href="chikitsa.html#ch-chikitsa-11">क्षतक्षीणचिकित्सितम्</a></td><td class="num-col">76</td><td class="num-col">28</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">12</td><td><a href="chikitsa.html#ch-chikitsa-12">🔥 श्वयथुचिकित्सितम्</a></td><td class="num-col">82</td><td class="num-col">68</td><td class="num-col">6</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td class="num-col">13</td><td><a href="chikitsa.html#ch-chikitsa-13">⭐ उदरचिकित्सितम्</a></td><td class="num-col">338</td><td class="num-col">50</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">14</td><td><a href="chikitsa.html#ch-chikitsa-14">⭐ अर्शश्चिकित्सितम्</a></td><td class="num-col">369</td><td class="num-col">31</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">15</td><td><a href="chikitsa.html#ch-chikitsa-15">🔥 ग्रहणीदोषचिकित्सितम्</a></td><td class="num-col">403</td><td class="num-col">58</td><td class="num-col">6</td><td class="num-col"><b>0.6</b></td></tr><tr class="warm"><td class="num-col">16</td><td><a href="chikitsa.html#ch-chikitsa-16">⭐ पाण्डुरोगचिकित्सितम्</a></td><td class="num-col">438</td><td class="num-col">100</td><td class="num-col">3</td><td class="num-col"><b>0.4</b></td></tr><tr class="warm"><td class="num-col">17</td><td><a href="chikitsa.html#ch-chikitsa-17">⭐ हिक्काश्वासचिकित्सितम्</a></td><td class="num-col">473</td><td class="num-col">90</td><td class="num-col">3</td><td class="num-col"><b>0.4</b></td></tr><tr class="hot"><td class="num-col">18</td><td><a href="chikitsa.html#ch-chikitsa-18">🔥 कासचिकित्सितम्</a></td><td class="num-col">474</td><td class="num-col">100</td><td class="num-col">4</td><td class="num-col"><b>0.5</b></td></tr><tr class="warm"><td class="num-col">19</td><td><a href="chikitsa.html#ch-chikitsa-19">⭐ अतिसारचिकित्सितम्</a></td><td class="num-col">515</td><td class="num-col">78</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">20</td><td><a href="chikitsa.html#ch-chikitsa-20">⭐ छर्दिचिकित्सितम्</a></td><td class="num-col">516</td><td class="num-col">40</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">21</td><td><a href="chikitsa.html#ch-chikitsa-21">🔥 विसर्पचिकित्सितम्</a></td><td class="num-col">526</td><td class="num-col">46</td><td class="num-col">10</td><td class="num-col"><b>0.8</b></td></tr><tr class="warm"><td class="num-col">22</td><td><a href="chikitsa.html#ch-chikitsa-22">⭐ तृष्णाचिकित्सितम्</a></td><td class="num-col">562</td><td class="num-col">40</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="hot"><td class="num-col">23</td><td><a href="chikitsa.html#ch-chikitsa-23">🔥 विषचिकित्सितम्</a></td><td class="num-col">599</td><td class="num-col">111</td><td class="num-col">14</td><td class="num-col"><b>1.2</b></td></tr><tr class="warm"><td class="num-col">24</td><td><a href="chikitsa.html#ch-chikitsa-24">⭐ मदात्ययचिकित्सितम्</a></td><td class="num-col">600</td><td class="num-col">90</td><td class="num-col">0</td><td class="num-col"><b>0.2</b></td></tr><tr class="hot"><td class="num-col">25</td><td><a href="chikitsa.html#ch-chikitsa-25">🔥 द्विव्रणीयचिकित्सितम्</a></td><td class="num-col">627</td><td class="num-col">100</td><td class="num-col">8</td><td class="num-col"><b>0.9</b></td></tr><tr class="warm"><td class="num-col">26</td><td><a href="chikitsa.html#ch-chikitsa-26">⭐ त्रिमर्मीयचिकित्सितम्</a></td><td class="num-col">646</td><td class="num-col">82</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">27</td><td><a href="chikitsa.html#ch-chikitsa-27">⭐ ऊरुस्तम्भचिकित्सितम्</a></td><td class="num-col">669</td><td class="num-col">70</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">28</td><td><a href="chikitsa.html#ch-chikitsa-28">⭐ वातव्याधिचिकित्सितम्</a></td><td class="num-col">692</td><td class="num-col">122</td><td class="num-col">2</td><td class="num-col"><b>0.4</b></td></tr><tr class="warm"><td class="num-col">29</td><td><a href="chikitsa.html#ch-chikitsa-29">⭐ वातशोणितचिकित्सितम्</a></td><td class="num-col">733</td><td class="num-col">90</td><td class="num-col">0</td><td class="num-col"><b>0.2</b></td></tr><tr class="hot"><td class="num-col">30</td><td><a href="chikitsa.html#ch-chikitsa-30">🔥 योनिव्यापच्चिकित्सितम्</a></td><td class="num-col">774</td><td class="num-col">144</td><td class="num-col">6</td><td class="num-col"><b>0.7</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">कल्पस्थान (Kalpasthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="warm"><td class="num-col">1</td><td><a href="kalpa.html#ch-kalpa-1">⭐ मदनकल्पः</a></td><td class="num-col">816</td><td class="num-col">16</td><td class="num-col">1</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">2</td><td><a href="kalpa.html#ch-kalpa-2">⭐ जीमूतककल्पः</a></td><td class="num-col">817</td><td class="num-col">10</td><td class="num-col">1</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">3</td><td><a href="kalpa.html#ch-kalpa-3">इक्ष्वाकुकल्पः</a></td><td class="num-col">823</td><td class="num-col">10</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">4</td><td><a href="kalpa.html#ch-kalpa-4">⭐ धामार्गवकल्पः</a></td><td class="num-col">824</td><td class="num-col">10</td><td class="num-col">1</td><td class="num-col"><b>0.1</b></td></tr><tr class=""><td class="num-col">5</td><td><a href="kalpa.html#ch-kalpa-5">वत्सककल्पः</a></td><td class="num-col">828</td><td class="num-col">10</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class=""><td class="num-col">6</td><td><a href="kalpa.html#ch-kalpa-6">कृतवेधनकल्पः</a></td><td class="num-col">831</td><td class="num-col">10</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">7</td><td><a href="kalpa.html#ch-kalpa-7">⭐ श्यामात्रिवृत्कल्पः</a></td><td class="num-col">832</td><td class="num-col">30</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">8</td><td><a href="kalpa.html#ch-kalpa-8">🔥 चतुरङ्गुलकल्पः</a></td><td class="num-col">842</td><td class="num-col">8</td><td class="num-col">5</td><td class="num-col"><b>0.4</b></td></tr><tr class="hot"><td class="num-col">9</td><td><a href="kalpa.html#ch-kalpa-9">🔥 तिल्वककल्पः</a></td><td class="num-col">845</td><td class="num-col">4</td><td class="num-col">5</td><td class="num-col"><b>0.4</b></td></tr><tr class="warm"><td class="num-col">10</td><td><a href="kalpa.html#ch-kalpa-10">⭐ सुधाकल्पः</a></td><td class="num-col">848</td><td class="num-col">10</td><td class="num-col">3</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">11</td><td><a href="kalpa.html#ch-kalpa-11">⭐ सप्तलाशङ्खिनीकल्पः</a></td><td class="num-col">851</td><td class="num-col">10</td><td class="num-col">1</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">12</td><td><a href="kalpa.html#ch-kalpa-12">⭐ दन्तीद्रवन्तीकल्पः</a></td><td class="num-col">862</td><td class="num-col">30</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr></tbody></table><h2 style="color:var(--blue);margin:22px 0 6px;">सिद्धिस्थान (Siddhisthana)</h2><table class="idx-table"><thead><tr><th style="width:42px;">अ.</th><th>अध्याय (क्लिक कर सीधे पढ़ें)</th><th class="num-col">PDF पृ.</th><th class="num-col">DPP</th><th class="num-col">PYQ</th><th class="num-col">अनुमान 2027</th></tr></thead><tbody><tr class="warm"><td class="num-col">1</td><td><a href="siddhi.html#ch-siddhi-1">⭐ कल्पनासिद्धिः</a></td><td class="num-col">873</td><td class="num-col">75</td><td class="num-col">1</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">2</td><td><a href="siddhi.html#ch-siddhi-2">⭐ पञ्चकर्मीया सिद्धिः</a></td><td class="num-col">889</td><td class="num-col">60</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">3</td><td><a href="siddhi.html#ch-siddhi-3">⭐ बस्तिसूत्रीया सिद्धिः</a></td><td class="num-col">898</td><td class="num-col">75</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">4</td><td><a href="siddhi.html#ch-siddhi-4">⭐ स्नेहव्यापत्सिद्धिः</a></td><td class="num-col">914</td><td class="num-col">47</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="hot"><td class="num-col">5</td><td><a href="siddhi.html#ch-siddhi-5">🔥 नेत्रबस्तिव्यापत्सिद्धिः</a></td><td class="num-col">920</td><td class="num-col">50</td><td class="num-col">15</td><td class="num-col"><b>1.2</b></td></tr><tr class="warm"><td class="num-col">6</td><td><a href="siddhi.html#ch-siddhi-6">⭐ वमनविरेचनव्यापत्सिद्धिः</a></td><td class="num-col">926</td><td class="num-col">92</td><td class="num-col">0</td><td class="num-col"><b>0.2</b></td></tr><tr class="warm"><td class="num-col">7</td><td><a href="siddhi.html#ch-siddhi-7">⭐ बस्तिव्यापत्सिद्धिः</a></td><td class="num-col">947</td><td class="num-col">70</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">8</td><td><a href="siddhi.html#ch-siddhi-8">⭐ प्रासृतयोगीया सिद्धिः</a></td><td class="num-col">948</td><td class="num-col">55</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr><tr class="warm"><td class="num-col">9</td><td><a href="siddhi.html#ch-siddhi-9">⭐ त्रिमर्मीया सिद्धिः</a></td><td class="num-col">955</td><td class="num-col">160</td><td class="num-col">0</td><td class="num-col"><b>0.3</b></td></tr><tr class="warm"><td class="num-col">10</td><td><a href="siddhi.html#ch-siddhi-10">⭐ बस्तिसिद्धिः</a></td><td class="num-col">977</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">11</td><td><a href="siddhi.html#ch-siddhi-11">⭐ फलमात्रासिद्धिः</a></td><td class="num-col">984</td><td class="num-col">50</td><td class="num-col">0</td><td class="num-col"><b>–</b></td></tr><tr class="warm"><td class="num-col">12</td><td><a href="siddhi.html#ch-siddhi-12">⭐ उत्तरबस्तिसिद्धिः</a></td><td class="num-col">991</td><td class="num-col">63</td><td class="num-col">0</td><td class="num-col"><b>0.1</b></td></tr></tbody></table>
+</main>
+</body>
+</html>

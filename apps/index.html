@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps &amp; Interactive Projects | Dr. Sunny Joshi, BAMS</title>
+  <meta name="description" content="Interactive Ayurvedic textbooks, clinical visualizers, and educational apps built by Dr. Sunny Joshi, BAMS." />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Dr. Sunny Joshi, BAMS — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27c0-8 3-12 11-16-1.5 8-4.5 13.5-11 16z"/><path d="M16 27c0-7-2.5-11-9-14 1.5 7 4 11 9 14z"/><path d="M16 27V9"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Dr. Sunny Joshi <span class="badge">BAMS</span></span>
+          <span class="brand-role">Ayurvedic Physician · Online Consultations</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/#services">Consultations</a>
+        <a href="/#quiz">Dosha Check</a>
+        <a href="/#herbs">Herbs</a>
+        <a href="/apps/" class="is-current">Apps &amp; Tools</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-quiet" href="/">← Home</a>
+        <a class="btn" href="/#consultation-booking">Book consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="border-top:none;padding-top:3.2rem;">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">Interactive Library · Open Projects</p>
+          <h1>Apps &amp; Projects</h1>
+          <p class="lead">Self-contained textbooks, visual &amp; audio clinical atlases, and study tools built by Dr. Sunny Joshi — free to open right in your browser, with no installs required.</p>
+        </div>
+
+        <div class="apps-toolbar">
+          <div class="apps-filters" id="apps-filters" role="group" aria-label="Filter by category"></div>
+          <input class="apps-search" id="apps-search" type="search" placeholder="Search apps, topics…" aria-label="Search apps" />
+        </div>
+        <p class="muted" id="apps-count" style="font-size:.86rem;margin-bottom:1.25rem;"></p>
+
+        <div class="apps-grid" id="apps-catalog-grid">
+          <p class="muted">Loading apps…</p>
+        </div>
+
+        <div class="apps-howto">
+          <p class="label">For future projects</p>
+          <p class="muted" style="margin:.4rem 0 0;">Every card on this page and the homepage is loaded automatically from <code>/apps/apps.json</code>. To publish a new app, drop its folder under <code>apps/&lt;slug&gt;/index.html</code> and add one JSON entry.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="border-top:none;padding-top:0;">
+      <p>© 2027 Dr. Sunny Joshi, BAMS. All rights reserved.</p>
+      <p><a href="/">Back to main site</a> · Served on Cloudflare Workers</p>
+    </div>
+  </footer>
+
+  <div class="app-modal" id="app-modal" hidden>
+    <div class="app-modal-backdrop" data-close></div>
+    <div class="app-modal-panel" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
+      <button type="button" class="app-modal-close" data-close aria-label="Close">×</button>
+      <p class="label" id="app-modal-cat"></p>
+      <h2 id="app-modal-title" style="font-size:1.75rem;margin-top:.35rem;"></h2>
+      <p class="muted" id="app-modal-body" style="margin-top:.75rem;"></p>
+      <div class="app-tags" id="app-modal-tags" style="margin:1rem 0;"></div>
+      <p class="app-audience" id="app-modal-aud"></p>
+      <div class="app-actions" style="margin-top:1.25rem;">
+        <a class="btn" id="app-modal-open" href="#">Open app →</a>
+        <button type="button" class="btn btn-quiet" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="apps.js"></script>
+</body>
+</html>

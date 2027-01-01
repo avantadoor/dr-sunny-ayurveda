@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "charaka-textbook",
+    "title": "Charaka Samhita — Illustrated & Highlighted Textbook (2027)",
+    "category": "Ayurveda",
+    "status": "Live",
+    "url": "/apps/charaka-textbook/",
+    "summary": "Complete 120-chapter NIIMH e-Caraka Samhita in exact canonical sequence with exam-highlighted shlokas, vector SVG diagrams, flowcharts, and easy-to-remember logic notes.",
+    "details": "Built from official NIIMH e-Caraka Sanskrit text (zero OCR errors) mapped against AIAPGET 2021–2025 and DPP 2027 exam frequencies. Features 11 custom vector SVG illustrations (Avataraṇa, Trisūtra, Ṣaṭ Padārtha, Āyu Saṃyoga, Sāmānya–Viśeṣa, Tridaṇḍa, Trividha Hetu, Rasa–Doṣa matrix, Trividha Rogamārga, Nidāna Pañcaka, Trimarma), inline flowcharts on highlighted verses, memory logic & examples, Devanagari/IAST toggle, Highlighted-Only filter, search, and print-to-PDF support.",
+    "highlights": [
+      "120 chapters · 10,379 verses",
+      "11 SVG vector diagrams + flowcharts",
+      "Highlighted-Only, IAST & Print/PDF"
+    ],
+    "audience": "BAMS students · AIAPGET aspirants"
+  },
+  {
+    "slug": "cardiac-auscultation",
+    "title": "Cardiac Auscultation & S2 Splitting — Visual & Audio Atlas",
+    "category": "Clinical",
+    "status": "Live",
+    "url": "/apps/cardiac-auscultation/",
+    "summary": "Interactive visual and audio atlas for learning normal and abnormal heart sounds, S2 splitting patterns, and auscultation basics.",
+    "details": "A self-contained interactive visualizer combining real-time audio synthesis and animated diagrams so medical and BAMS students can hear and visualize physiological, wide, fixed, and paradoxical S2 splitting side by side. Works offline on desktop and mobile with no external dependencies.",
+    "highlights": [
+      "Interactive audio + visual atlas",
+      "S2 splitting patterns side by side",
+      "Self-contained · mobile friendly"
+    ],
+    "audience": "Medical & BAMS students · Clinicians"
+  }
+]
